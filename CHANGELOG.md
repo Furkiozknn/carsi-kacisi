@@ -1,5 +1,16 @@
 # Sürüm notları
 
+## v2.2.0 · Aralık 2026
+
+Oyunun dengesi, puanlaması, bölüm üretimi ve mevcut kayıt anahtarları değişmedi; eklemeler geri bildirim ve kolaylık içindir.
+
+**Yenilikler**
+- **Hızlı yeniden başlat:** koşarken 1,5 sn içinde iki kez `R` (ilk basış yalnızca sorar); duraklatma menüsünde ve sonuç kartında tek `R`.
+- **"Kıl payı!" geri bildirimi:** en az 0,4 sn havada kaldıktan sonra bir çatının kenarına inince ses, kıvılcım ve bildirim çıkar. Kıvılcım "Hareketi azalt" ayarında kapanır. Çarşı Turu sonuç kartında sayısı görünür.
+- **Çarşı Turu rekor çizgisi:** kayıtlı rekora 50 m kala uyarı, rekor geçilince kutlama (koşu başına bir kez).
+- **İstatistikler penceresi:** Başarımlar penceresindeki düğmeden açılır; oyun süresi, bitirilen bölüm, Çarşı Turu koşuları, lokum, düşme, devrilen tezgâh, en iyi zincir, kıl payı. Kayıt: `arena.carsi.stats` (yalnız tarayıcıda; `?auto`, `?nosave`, `?demo` ile yazılmaz).
+- Tüm yeni metinler Türkçe ve İngilizce.
+
 ## v2.1.2 · Aralık 2026
 
 **Düzeltmeler**

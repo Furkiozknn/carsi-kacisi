@@ -172,6 +172,15 @@ Upgraded by **Claude Haiku 5.5** with Claude Code from [prompts/carsi-kacisi-v2.
 
 </details>
 
+### v2.2.0 update (Dec 2026)
+
+Gameplay, scoring, level generation and existing save keys are unchanged; the additions are feedback and convenience.
+
+- **Quick restart:** press `R` twice within 1.5 s while running (the first press asks), once from the pause menu or a result card.
+- **Close call feedback:** landing on a roof edge after a jump of 0.4 s or more gives a chime, a spark (off with *Reduce motion*) and a toast; counted per run.
+- **Bazaar Tour record line:** a heads-up 50 m before your saved record and a cheer when you pass it.
+- **Stats window**, opened from the Achievements window (play time, levels, runs, lokum, falls, stalls, best chain, close calls). Stored under `arena.carsi.stats`; nothing is written on `?auto`, `?nosave` or `?demo`.
+
 ### v2.1.2 update (Dec 2026)
 
 **Fixes:** HUD distance/time label index fix, darbuka music loop fix, fullscreen `aria-pressed` sync, canvas keyboard accessibility.
