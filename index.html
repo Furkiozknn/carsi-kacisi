@@ -1625,7 +1625,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 <script data-goatcounter="https://furkiozknn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<canvas id="c" aria-label="Çarşı Kaçışı"></canvas>
+<canvas id="c" aria-label="Çarşı Kaçışı" tabindex="0" role="application"></canvas>
 
 <header class="topbar" id="hud" hidden>
   <div class="hud-pod hud-left">
@@ -1774,7 +1774,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <div class="set-row"><span data-t="autoRun"></span><div class="seg"><button class="btn sm" id="sAutoOff" aria-pressed="false" data-t="off"></button><button class="btn sm" id="sAutoOn" aria-pressed="false" data-t="on"></button></div></div>
     <div class="set-row"><span data-t="language"></span><div class="seg"><button class="btn sm" id="sTR" aria-pressed="false">TR</button><button class="btn sm" id="sEN" aria-pressed="false">EN</button></div></div>
     <div class="set-row"><span data-t="quality"></span><div class="seg"><button class="btn sm" id="sLow" aria-pressed="false" data-t="low"></button><button class="btn sm" id="sHigh" aria-pressed="false" data-t="high"></button></div></div>
-    <div class="set-row"><span data-t="fullscreen"></span><div class="seg"><button class="btn sm" id="sFull" data-t="toggle"></button></div></div>
+    <div class="set-row"><span data-t="fullscreen"></span><div class="seg"><button class="btn sm" id="sFull" aria-pressed="false" data-t="toggle"></button></div></div>
     <div class="set-row"><span data-t="a11y"></span><div class="seg"><button class="btn sm" id="sA11y" data-t="a11yOpen"></button></div></div>
     <div class="col" style="margin-top:16px"><button class="btn pri" id="bSetClose" data-t="close"></button></div>
   </div>
@@ -1800,7 +1800,22 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <h2 id="achTitle" data-t="ach"></h2>
     <p class="sub" id="achCount"></p>
     <ul class="ulist" id="achList"></ul>
-    <div class="col" style="margin-top:12px"><button class="btn pri" id="bAchClose" data-t="close"></button></div>
+    <div class="col" style="margin-top:12px">
+      <button class="btn" id="bStats" data-t="stats"></button>
+      <button class="btn pri" id="bAchClose" data-t="close"></button>
+    </div>
+  </div>
+</section>
+
+<!-- v2.2: İstatistikler -->
+<section class="screen" id="scStats" aria-labelledby="statsTitle" hidden style="z-index:40">
+  <div class="card tall">
+    <div class="card-flourish tl"></div><div class="card-flourish tr"></div>
+    <div class="card-flourish bl"></div><div class="card-flourish br"></div>
+    <h2 id="statsTitle" data-t="stats"></h2>
+    <p class="sub" id="statsNone" hidden></p>
+    <ul class="stats-list" id="statsList"></ul>
+    <div class="col" style="margin-top:12px"><button class="btn pri" id="bStatsClose" data-t="close"></button></div>
   </div>
 </section>
 
@@ -1920,7 +1935,7 @@ const getEndlessBest = () => { const d = lsGet(KEY.endless, { best: 0 }); return
 const saveEndlessBest = dist => lsSet(KEY.endless, { best: dist });
 
 /* ---------- v2.1: version, achievements (own key; old saves load unchanged) ---------- */
-const VERSION = '2.1';
+const VERSION = '2.2.0';
 const ACH_IDS = ['first', 'three', 'sign', 'signs', 'chain', 'stalls', 'all', 'daily', 'endless'];
 const ACH = lsGet('arena.carsi.ach', { got: {}, stalls: 0 });
 if (!ACH.got || typeof ACH.got !== 'object') ACH.got = {};
@@ -1944,12 +1959,17 @@ function achUnlock(id) {
   if (window.Arena && Arena.award) Arena.award('carsi-kacisi:' + id, tx('a_' + id));
 }
 
+/* ---------- v2.2: lifetime stats (own key; counted in memory, written at the end of a run and on page hide) ---------- */
+const STATS = lsGet('arena.carsi.stats', { levels: 0, tours: 0, lokum: 0, falls: 0, near: 0, secs: 0, tourDist: 0, bestCombo: 0, bestNear: 0 });
+for (const k of Object.keys(STATS)) if (typeof STATS[k] !== 'number' || !isFinite(STATS[k]) || STATS[k] < 0) STATS[k] = 0;
+const persistStats = () => { if (!FLAG.auto && !Q.has('nosave') && !Q.has('demo')) lsSet('arena.carsi.stats', STATS); };
+
 /* ---------- text ---------- */
 const TX = {
   tr: {
     name: 'Çarşı Kaçışı', sub: 'Çatılardan kaç, kediyi yakala.',
     how: 'Koş, zıpla, kubbelerden kay, çamaşır ipine tutun. Sokağa düşersen son kontrol noktasına dönersin.',
-    keys: 'Hareket: WASD / ok tuşları · Zıpla: Boşluk (havada bir kez daha) · Kay: Shift · Duraklat: P / Esc · Ses: M / X · Dil: L',
+    keys: 'Hareket: WASD / ok tuşları · Zıpla: Boşluk (havada bir kez daha) · Kay: Shift · Yeniden başlat: R · Duraklat: P / Esc · Ses: M / X · Dil: L',
     keysTouch: 'Hareket: sol alttaki çubuk · Zıpla: Zıpla düğmesi (havada bir kez daha) · Kay: Kay düğmesi · Duraklat ve ses: üstteki düğmeler',
     play: 'Oyna', cont: 'Devam', settings: 'Ayarlar', resume: 'Devam et', restart: 'Yeniden başlat', mainMenu: 'Ana menü',
     loading: 'Yükleniyor…', loadFail: '3D motor yüklenemedi. three.js jsdelivr üzerinden indirildiği için internet bağlantısını kontrol edin.', toggle: 'Aç / Kapat',
@@ -1979,7 +1999,7 @@ const TX = {
     daily: 'Günün Meydan Okuması', dailyLine: 'Günlük seri: {s} gün · en iyi: {b}', dailyDone: 'Bugünkü çatı tamam', dailyLevel: 'Bugünün çatısı: {n}',
     a11y: 'Erişilebilirlik', a11yOpen: 'Aç', share: 'Paylaş', another: 'Başka oyun',
     ach: 'Başarımlar', news: 'Yenilikler', otherGames: 'Diğer oyunlar', achCount: '{n} / {t} başarım açıldı', achNew: 'Başarım: {a}',
-    verTag: 'v{v} · Kasım 2026', newsSub: 'Sürüm {v} · Kasım 2026',
+    verTag: 'v{v} · Aralık 2026', newsSub: 'Sürüm {v} · Aralık 2026',
     a_first: 'İlk yakalama', a_first_d: 'Bir bölümde kediyi yakala.',
     a_three: 'Üç yıldız', a_three_d: 'Bir bölümü üç yıldızla bitir.',
     a_sign: 'Defter başlangıcı', a_sign_d: 'İlk lonca işaretini bul.',
@@ -1993,13 +2013,21 @@ const TX = {
     n2: 'Ana menüde sürüm etiketi ve bu Yenilikler penceresi.',
     n3: 'Ana menüden diğer oyunlara geçiş bağlantısı.',
     n4: 'Sekme simgesi, tarayıcı rengi, Türkçe sayfa açıklaması ve paylaşım kartı düzeltildi; bulunamayan sayfalar için 404 sayfası eklendi.',
+    n5: 'v2.1.2 düzeltmeleri: Çarşı Turu HUD mesafe/süre etiketi, darbuka ritim döngüsü, tam ekran erişilebilirliği ve tuval klavye odağı.',
+    n6: 'v2.2: R ile hızlı yeniden başlat, "Kıl payı!" geri bildirimi, Çarşı Turu rekor çizgisi ve Başarımlar penceresinden açılan İstatistikler.',
+    stats: 'İstatistikler', restartAsk: 'Baştan başlamak için R\'ye bir kez daha bas', nearEdge: 'Kıl payı!', nearEdgeN: 'Kıl payı! ×{n}',
+    recClose: 'Rekora {d} m kaldı!', recPassed: 'Yeni rekor! {d} m',
+    stPlayTime: 'Toplam oyun süresi', stLevels: 'Bitirilen bölüm', stTours: 'Çarşı Turu koşusu', stTourDist: 'Çarşı Turu toplam mesafe',
+    stLokum: 'Toplanan lokum', stFalls: 'Sokağa düşme', stStalls: 'Devrilen tezgâh', stNear: 'Kıl payı', stBestCombo: 'En iyi tezgâh zinciri',
+    stBestNear: 'Tek koşuda en çok kıl payı', stTourBest: 'Çarşı Turu rekoru', stStars: 'Toplam yıldız', statsNone: 'Henüz oyun yok: ilk koşuya çık!',
+    near: 'Kıl payı', fmtHM: '{h} sa {m} dk', fmtMS: '{m} dk {s} sn',
     awFirst: 'İlk kedi yakalandı', awAll: '10 çatının hepsi', awStars: '30 yıldızın hepsi', ghost: 'Hayalet',
     endless: 'Çarşı Turu', endlessTitle: 'Çarşı Turu (Sonsuz)', endlessSub: 'Sonsuz çatı koşusu sona erdi.', endlessOver: 'Tur Bitti!', dist: 'Mesafe', endlessBest: 'Çarşı Turu Rekoru', endlessUnlockedToast: 'Çarşı Turu modu açıldı!', endlessGate: '{d} m Geçildi!'
   },
   en: {
     name: 'Çarşı Kaçışı', sub: 'Run the rooftops, catch the thief cat.',
     how: 'Run, jump, slide down the domes, grab the laundry lines. Fall into the street and you return to the last checkpoint.',
-    keys: 'Move: WASD / arrows · Jump: Space (once more in the air) · Slide: Shift · Pause: P / Esc · Sound: M / X · Language: L',
+    keys: 'Move: WASD / arrows · Jump: Space (once more in the air) · Slide: Shift · Restart: R · Pause: P / Esc · Sound: M / X · Language: L',
     keysTouch: 'Move: the stick at the bottom left · Jump: the Jump button (once more in the air) · Slide: the Slide button · Pause and sound: the buttons at the top',
     play: 'Play', cont: 'Continue', settings: 'Settings', resume: 'Resume', restart: 'Restart', mainMenu: 'Main menu',
     loading: 'Loading…', loadFail: 'The 3D engine could not load. It is fetched from jsdelivr, so check your internet connection.', toggle: 'On / Off',
@@ -2029,7 +2057,7 @@ const TX = {
     daily: 'Daily challenge', dailyLine: 'Daily streak: {s} · best: {b}', dailyDone: 'Today\'s roof is done', dailyLevel: 'Today\'s roof: {n}',
     a11y: 'Accessibility', a11yOpen: 'Open', share: 'Share', another: 'Another game',
     ach: 'Achievements', news: 'What\'s new', otherGames: 'More games', achCount: '{n} / {t} achievements unlocked', achNew: 'Achievement: {a}',
-    verTag: 'v{v} · Nov 2026', newsSub: 'Version {v} · November 2026',
+    verTag: 'v{v} · Dec 2026', newsSub: 'Version {v} · December 2026',
     a_first: 'First catch', a_first_d: 'Catch the cat in a level.',
     a_three: 'Three stars', a_three_d: 'Finish a level with three stars.',
     a_sign: 'Notebook begins', a_sign_d: 'Find the first guild sign.',
@@ -2043,6 +2071,14 @@ const TX = {
     n2: 'A version tag on the main menu and this What\'s new window.',
     n3: 'A link to the other games on the main menu.',
     n4: 'Tab icon, browser colour, page description and share card fixed; a 404 page added for missing pages.',
+    n5: 'v2.1.2 fixes: Bazaar Tour HUD distance/time label, darbuka rhythm loop, fullscreen accessibility, and canvas keyboard focus.',
+    n6: 'v2.2: quick restart with R, "Close call!" feedback, a record line in the Bazaar Tour and Stats, opened from the Achievements window.',
+    stats: 'Stats', restartAsk: 'Press R once more to start over', nearEdge: 'Close call!', nearEdgeN: 'Close call! ×{n}',
+    recClose: '{d} m to your record!', recPassed: 'New record! {d} m',
+    stPlayTime: 'Total play time', stLevels: 'Levels finished', stTours: 'Bazaar Tour runs', stTourDist: 'Bazaar Tour total distance',
+    stLokum: 'Lokum collected', stFalls: 'Falls to the street', stStalls: 'Stalls toppled', stNear: 'Close calls', stBestCombo: 'Best stall chain',
+    stBestNear: 'Most close calls in one run', stTourBest: 'Bazaar Tour record', stStars: 'Total stars', statsNone: 'No runs yet: take your first run!',
+    near: 'Close calls', fmtHM: '{h} h {m} min', fmtMS: '{m} min {s} s',
     awFirst: 'First cat caught', awAll: 'All 10 roofs', awStars: 'All 30 stars', ghost: 'Ghost',
     endless: 'Endless Tour', endlessTitle: 'Bazaar Tour (Endless)', endlessSub: 'The endless rooftop run has ended.', endlessOver: 'Tour Ended!', dist: 'Distance', endlessBest: 'Endless Tour Record', endlessUnlockedToast: 'Endless Tour mode unlocked!', endlessGate: '{d} m Reached!'
   }
@@ -2412,7 +2448,8 @@ function windAt(z) {
 const P = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, grounded: false, gS: null, coyote: 0, jumpBuf: 0, airJump: 1,
   lastGroundedTime: -1e9, lastJumpTime: -1e9,
   get lastGrounded() { return this.lastGroundedTime; }, get groundedTime() { return this.lastGroundedTime; }, get jumpBufferTime() { return this.lastJumpTime; },
-  slideT: 0, rope: null, noRope: 0, dead: 0, anim: 0, stepAcc: 0, sliding: false, lastGust: 0 };
+  slideT: 0, rope: null, noRope: 0, dead: 0, anim: 0, stepAcc: 0, sliding: false, lastGust: 0,
+  airT: 0 };   // v2.2: seconds in the air since the last roof (feedback only; no physics reads it)
 let L = null;            // level run state
 let LI = 0;              // current level index
 let mode = 'title';      // title | map | play | pause | result | ending
@@ -2481,6 +2518,8 @@ function stepPlayer(dt, inp) {
   const h = groundAt(P.x, P.z);
   if (P.vy <= 0 && h > -Infinity && P.y <= h + (wasGround ? SNAP : 0)) {
     if (!wasGround && P.vy < -6) { AUDIO.land(); FX.dust(P.x, h, P.z, 8, 1.2); if (P.vy < -9) shake(0.18); }
+    if (!wasGround) closeCall(gS, P.airT);
+    P.airT = 0;
     P.y = h; P.vy = 0; P.grounded = true; P.gS = gS; P.airJump = 1;
     P.lastGroundedTime = now; P.coyote = COYOTE;
 
@@ -2492,6 +2531,7 @@ function stepPlayer(dt, inp) {
     }
   } else {
     P.grounded = false; P.gS = null;
+    P.airT += dt;
   }
   P.noRope = Math.max(0, P.noRope - dt);
   if (!P.grounded && P.noRope <= 0) tryGrab();
@@ -2573,7 +2613,7 @@ function postStep() {
     if (k.got) continue;
     const dx = P.x - k.x, dz = P.z - k.z;
     if (dx * dx + dz * dz < LOK_R2 && Math.abs(k.y - (P.y + 0.9)) < 1.6) {
-      k.got = true; L.lokGot++; AUDIO.lokum(); FX.spark(k.x, k.y, k.z);
+      k.got = true; L.lokGot++; STATS.lokum++; AUDIO.lokum(); FX.spark(k.x, k.y, k.z);
     }
   }
   for (const c of W.checks) {
@@ -2604,11 +2644,12 @@ function postStep() {
 
 function kill() {
   if (L && L.endless) {
+    if (!L.done) STATS.falls++;
     finishEndless();
     return;
   }
   P.dead = DEATH_T; P.rope = null;
-  L.falls++;
+  L.falls++; STATS.falls++;
   L.fallT = 6;   // a fall stretches the cat's lead to 13 for a while
   L.combo = 0; L.slowT = 0;   // a fall breaks the stall chain
   AUDIO.fall(); toast(tx('fell'), 'bad'); shake(0.4);
@@ -2626,7 +2667,7 @@ function respawn() {
   }
   P.x = c.x; P.z = c.z; P.y = c.y + 0.6;
   P.vx = 0; P.vy = 0; P.vz = 0; P.grounded = false; P.gS = null; P.rope = null; P.noRope = 0; P.airJump = 1;
-  P.coyote = 0; P.jumpBuf = 0; P.lastGroundedTime = -1e9; P.lastJumpTime = -1e9;
+  P.coyote = 0; P.jumpBuf = 0; P.lastGroundedTime = -1e9; P.lastJumpTime = -1e9; P.airT = 0;
 }
 
 // Zincir Tezgâh: topple a stall; the combo grows while topples follow within STALL_WIN seconds.
@@ -2638,11 +2679,44 @@ function toppleStall(st) {
   L.combo = L.time - L.lastTop <= STALL_WIN ? L.combo + 1 : 1;
   L.lastTop = L.time; L.stalls++;
   L.bestCombo = Math.max(L.bestCombo, L.combo);
+  STATS.bestCombo = Math.max(STATS.bestCombo, L.combo);
   L.slowT = Math.max(L.slowT, 1.2 + 0.6 * Math.min(L.combo, 4) + (kick ? 0.6 : 0));
   AUDIO.topple(L.combo); FX.spill(st.x, st.y, st.z, kick);
   shake(0.25);
   ACH.stalls++; if (L.combo >= 3) achUnlock('chain'); if (ACH.stalls >= 25) achUnlock('stalls');
   toast(L.combo >= 2 ? tx('stallCombo', { n: L.combo }) : tx('stallHit'), 'good');
+}
+
+// v2.2 "Kıl payı!": touching down on the edge of a roof after a real jump (0.4 s or more in the air) rewards the player with
+// a chime, a spark and a toast. Only counters and effects change; no physics, scoring or level state reads any of it.
+function closeCall(s, air) {
+  if (!L || !s || s.t !== 'box' || air < 0.4 || P.dead > 0) return;
+  const edge = Math.min(P.x - s.x0, s.x1 - P.x, s.z1 - P.z);   // the sides and the entry edge (the roof is crossed toward -z)
+  if (edge > 0.3) return;
+  if (L.time - (L.lastNear == null ? -1e9 : L.lastNear) < 1.2) return;
+  L.lastNear = L.time;
+  L.near = (L.near || 0) + 1;
+  STATS.near++; STATS.bestNear = Math.max(STATS.bestNear, L.near);
+  AUDIO.near();
+  if (!calm()) FX.spark(P.x, s.top + 0.3, P.z);   // reduce motion: sound and toast only
+  toast(tx(L.near >= 2 ? 'nearEdgeN' : 'nearEdge', { n: L.near }), 'good');
+}
+
+// v2.2 Bazaar Tour record line: a heads-up 50 m before the saved record and a cheer the moment it is passed (once each per run).
+// L.prevBest is read once when the tour starts, so this never touches the save; a record below 100 m is too short for a line.
+function recordLine() {
+  const b = L.prevBest;
+  if (!b || b < 100 || L.recPassed) return;
+  const d = Math.floor(L.distance);
+  if (d > b) {
+    L.recPassed = true;
+    AUDIO.record();
+    if (!calm()) FX.spark(P.x, P.y + 1.4, P.z);   // reduce motion: sound and toast only
+    toast(tx('recPassed', { d }), 'good');
+  } else if (!L.recClose && d >= b - 50) {
+    L.recClose = true;
+    toast(tx('recClose', { d: Math.max(1, Math.ceil(b - d)) }), 'info');
+  }
 }
 
 // The runner's flow: running without a stop for about 4 s brings the cat down to 6 units; a fall stretches it to 13.
@@ -2704,6 +2778,7 @@ function railY(z) {
 function simStep(dt) {
   if (!L || mode !== 'play') return;
   L.time += dt;
+  STATS.secs += dt;
   ghostRecTimer += dt;
   while (ghostRecTimer >= 0.1) {
     ghostRecTimer -= 0.1;
@@ -2730,6 +2805,7 @@ function simStep(dt) {
     L.distance = Math.max(0, -P.z + W.spawn.z);
     L.difficulty = Math.min(5, Math.floor(L.distance / 120));
     L.speedMult = 1.0 + Math.min(0.65, (L.distance / 500) * 0.35);
+    recordLine();
     updateEndlessChunks();
   }
   if (mode === 'play') { updateLead(dt); updateCat(dt); }
@@ -3537,7 +3613,7 @@ function buildLevel(def) {
   };
   P.x = W.spawn.x; P.y = W.spawn.y; P.z = W.spawn.z;
   P.vx = P.vy = P.vz = 0; P.grounded = false; P.gS = null; P.rope = null; P.noRope = 0; P.dead = 0; P.airJump = 1;
-  P.coyote = 0; P.jumpBuf = 0; P.lastGroundedTime = -1e9; P.lastJumpTime = -1e9;
+  P.coyote = 0; P.jumpBuf = 0; P.lastGroundedTime = -1e9; P.lastJumpTime = -1e9; P.airT = 0;
   P.anim = 0; P.stepAcc = 0; P.sliding = false; P.slideT = 0;
   cat.g.visible = true;
   ghostRec = [[+P.x.toFixed(2), +P.y.toFixed(2), +P.z.toFixed(2)]];
@@ -4033,7 +4109,7 @@ function applyHudLabels() {
   if (statSmalls[0]) statSmalls[0].textContent = tx('level') + ' ';
   const distSmall = document.querySelector('#hDistWrap small');
   if (distSmall) distSmall.textContent = tx('dist') + ' ';
-  if (statSmalls[1]) statSmalls[1].textContent = tx('time') + ' ';
+  if (statSmalls[2]) statSmalls[2].textContent = tx('time') + ' ';
   el('bPause').innerHTML = ICON.pause; el('bPause').setAttribute('aria-label', tx('hudPause'));
   el('bSound').innerHTML = (S.muteM && S.muteX) ? ICON.mute : ICON.sound; el('bSound').setAttribute('aria-label', tx('hudSound'));
   el('bLang').textContent = S.lang === 'tr' ? 'EN' : 'TR'; el('bLang').setAttribute('aria-label', tx('language'));
@@ -4098,7 +4174,7 @@ const AUDIO = (() => {
     // darbuka: doum on 0 and 8, tek on 4 and 6, light pattern
     const dr = [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0][st];
     if (dr) { tone(120, 55, 0.22, 0.5, 'sine', t - ctx.currentTime, musG); }
-    if ([4, 6, 11, 14][st % 16] !== undefined && [4, 6, 11, 14].includes(st % 16)) noise(3400, 1.2, 0.05, 0.12, 'bandpass', t - ctx.currentTime, musG);
+    if ([4, 6, 11, 14].includes(st % 16)) noise(3400, 1.2, 0.05, 0.12, 'bandpass', t - ctx.currentTime, musG);
     if (st % 2 === 0) { const m = MEL[(st / 2) % MEL.length]; if (m >= 0) tone(HIJAZ[m], HIJAZ[m], 0.26, 0.09, 'triangle', t - ctx.currentTime, musG); }
   }
   function tick() {
@@ -4131,6 +4207,9 @@ const AUDIO = (() => {
       const f = 520 * Math.pow(1.12246, Math.min(n, 8) - 1);
       tone(f, f * 1.5, 0.16, 0.16, 'triangle', 0.05);
     },
+    // v2.2: a quick two-note rise for a close call, a four-note chime for passing the Bazaar Tour record
+    near() { tone(880, 1320, 0.1, 0.16, 'triangle'); tone(1320, 1760, 0.12, 0.12, 'triangle', 0.07); },
+    record() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, f, 0.22, 0.17, 'triangle', i * 0.09)); },
     win() { [523, 659, 784, 1046].forEach((f, i) => tone(f, f, 0.3, 0.2, 'triangle', i * 0.12)); },
     click() { tone(900, 900, 0.04, 0.15, 'square'); }
   };
@@ -4232,7 +4311,8 @@ function finishEndless() {
   }
   if (dist >= 300) achUnlock('endless');
   persistAch();
-  LAST_RESULT = { endless: true, dist, prevBest: Math.max(dist, prevBest), record, time: L.time, lok: L.lokGot };
+  STATS.tours++; STATS.tourDist += dist; persistStats();
+  LAST_RESULT = { endless: true, dist, prevBest: Math.max(dist, prevBest), record, time: L.time, lok: L.lokGot, near: L.near || 0 };
   showEndlessResult(LAST_RESULT);
   if (window.Arena && Arena.complete) Arena.complete({ mount: el('scResult').querySelector('.col') });
 }
@@ -4247,6 +4327,7 @@ function showEndlessResult(r) {
     [tx('statLokum'), String(r.lok)],
     [tx('statTime'), fmt(r.time)]
   ];
+  if (r.near > 0) rows.push([tx('near'), String(r.near)]);   // v2.2: only shown when there was a close call
   el('rStats').innerHTML = rows.map(([a, b]) => '<li><span>' + a + '</span><b>' + b + '</b></li>').join('');
   el('rMascot').hidden = FLAG.noassets;
   if (!FLAG.noassets) el('rMascot').src = 'assets/3d/ikili.webp';   // endless: the cat is still free
@@ -4275,6 +4356,7 @@ function showEnding() {
 
 /* ---------- level flow ---------- */
 let LAST_RESULT = null;   // the finished level's stars and numbers, so the result card can be redrawn on a language switch
+let lastRestartKey = -1e9;
 // Daily challenge (arena-kit): the levels are fixed, hand-checked layouts, so the day seed picks today's level for everyone
 // (?d=YYYYMMDD replays a day). It may be a level that is still locked; then beating it does not unlock the next one.
 let DAILY = null;
@@ -4287,6 +4369,7 @@ function startDaily() {
 function startLevel(i, keepDaily) {
   if (!keepDaily) DAILY = null;
   if (!DAILY && !unlocked(i)) { toast(tx('locked'), 'bad'); return; }
+  lastRestartKey = -1e9;
   disposeAllChunks();
   backdropZ = 0;
   if (backdropGroup) backdropGroup.position.z = 0;
@@ -4311,6 +4394,7 @@ function startLevel(i, keepDaily) {
 
 function startEndless() {
   DAILY = null;
+  lastRestartKey = -1e9;
   AUDIO.start();
   mode = 'play';
   for (const m of cur.meshes) { world.remove(m); if (m.geometry) m.geometry.dispose(); }
@@ -4367,7 +4451,8 @@ function startEndless() {
     distance: 0,
     speedMult: 1.0,
     difficulty: 0,
-    chunkSeq: 0
+    chunkSeq: 0,
+    prevBest: getEndlessBest()   // v2.2: the saved record when this tour began (for the record line)
   };
 
   paintSky('dusk');
@@ -4379,7 +4464,7 @@ function startEndless() {
 
   P.x = W.spawn.x; P.y = W.spawn.y; P.z = W.spawn.z;
   P.vx = P.vy = P.vz = 0; P.grounded = false; P.gS = null; P.rope = null; P.noRope = 0; P.dead = 0; P.airJump = 1;
-  P.coyote = 0; P.jumpBuf = 0; P.lastGroundedTime = -1e9; P.lastJumpTime = -1e9;
+  P.coyote = 0; P.jumpBuf = 0; P.lastGroundedTime = -1e9; P.lastJumpTime = -1e9; P.airT = 0;
   P.anim = 0; P.stepAcc = 0; P.sliding = false; P.slideT = 0;
 
   cat.g.visible = true;
@@ -4487,6 +4572,7 @@ function finishLevel() {
   persistProgress();
   achUnlock('first'); if (n === 3) achUnlock('three'); if (DONE.every(Boolean)) achUnlock('all'); if (DAILY) achUnlock('daily');
   persistAch();
+  STATS.levels++; persistStats();
   if (DAILY) DAILY.rec = DAILY.d.complete(n * 1000 + r.lok);
   if (window.Arena) {
     Arena.award('carsi-kacisi:first-catch', tx('awFirst'));
@@ -4542,7 +4628,31 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 function renderNews() {
   el('newsVer').textContent = tx('newsSub', { v: VERSION });
   const ul = el('newsList'); ul.textContent = '';
-  ['n1', 'n2', 'n3', 'n4'].forEach(k => addLi(ul, esc(tx(k))));
+  ['n6', 'n5', 'n1', 'n2', 'n3', 'n4'].forEach(k => addLi(ul, esc(tx(k))));
+}
+// v2.2: lifetime numbers from the in-memory STATS (saved under arena.carsi.stats) and from the older saves
+function fmtLong(sec) { const m = Math.floor(sec / 60); return m >= 60 ? tx('fmtHM', { h: Math.floor(m / 60), m: m % 60 }) : tx('fmtMS', { m, s: Math.floor(sec % 60) }); }
+function renderStats() {
+  const total = BESTLV.reduce((a, r) => a + (r ? r.stars : 0), 0);
+  const tourBest = getEndlessBest();
+  const rows = [
+    [tx('stPlayTime'), fmtLong(STATS.secs)],
+    [tx('stLevels'), String(STATS.levels)],
+    [tx('stStars'), total + ' / 30'],
+    [tx('stTours'), String(STATS.tours)],
+    [tx('stTourBest'), tourBest + ' m'],
+    [tx('stTourDist'), Math.floor(STATS.tourDist) + ' m'],
+    [tx('stLokum'), String(STATS.lokum)],
+    [tx('stFalls'), String(STATS.falls)],
+    [tx('stStalls'), String(Math.max(ACH.stalls, 0))],
+    [tx('stBestCombo'), String(STATS.bestCombo)],
+    [tx('stNear'), String(STATS.near)],
+    [tx('stBestNear'), String(STATS.bestNear)]
+  ];
+  el('statsList').innerHTML = rows.map(([a, b]) => '<li><span>' + esc(a) + '</span><b>' + esc(b) + '</b></li>').join('');
+  const none = STATS.secs < 1 && total === 0 && tourBest === 0 && ACH.stalls <= 0 && STATS.levels === 0 && STATS.tours === 0;
+  el('statsNone').hidden = !none;
+  el('statsNone').textContent = none ? tx('statsNone') : '';
 }
 function renderAch() {
   const got = ACH_IDS.filter(id => ACH.got[id]).length;
@@ -4559,7 +4669,7 @@ function renderAch() {
 }
 function openOverlay(id, render, btn) { render(); el(id).hidden = false; focusFirst(id); el(id).dataset.from = btn || ''; }
 function closeOverlay(id) { el(id).hidden = true; const f = el(id).dataset.from && el(el(id).dataset.from); if (f && !f.closest('[hidden]')) f.focus({ preventScroll: true }); }
-const overlayOpen = () => ['scNews', 'scAch'].find(id => !el(id).hidden);
+const overlayOpen = () => ['scNews', 'scAch', 'scStats'].find(id => !el(id).hidden);
 
 /* ---------- settings ---------- */
 function openSettings() {
@@ -4576,6 +4686,7 @@ function syncSettings() {
   el('sHigh').setAttribute('aria-pressed', String(S.quality === 'high'));
   if (el('sAutoOff')) el('sAutoOff').setAttribute('aria-pressed', String(!S.autoRun));
   if (el('sAutoOn')) el('sAutoOn').setAttribute('aria-pressed', String(!!S.autoRun));
+  if (el('sFull')) el('sFull').setAttribute('aria-pressed', String(!!document.fullscreenElement));
 }
 function applyAutoRun() {
   const touchEl = el('touch');
@@ -4625,6 +4736,7 @@ function applyLanguage() {
   el('bVer').textContent = tx('verTag', { v: VERSION });
   if (!el('scNews').hidden) renderNews();
   if (!el('scAch').hidden) renderAch();
+  if (!el('scStats').hidden) renderStats();
   applyHudLabels();
   syncSettings();
   if (mode === 'title') renderTitleBest();
@@ -4658,6 +4770,11 @@ el('bVer').addEventListener('click', () => { AUDIO.click(); openOverlay('scNews'
 el('bAchClose').addEventListener('click', () => closeOverlay('scAch'));
 el('bNewsClose').addEventListener('click', () => closeOverlay('scNews'));
 addEventListener('pagehide', persistAch);
+addEventListener('pagehide', persistStats);
+document.addEventListener('visibilitychange', () => { if (document.hidden) persistStats(); });
+// the Stats window opens from the Achievements card (no extra button on the main menu, so its layout stays as it was)
+el('bStats').addEventListener('click', () => { AUDIO.click(); el('scAch').hidden = true; openOverlay('scStats', renderStats, 'bAch'); });
+el('bStatsClose').addEventListener('click', () => closeOverlay('scStats'));
 // Portals (arena-kit v1.3 Arena.portal): an interstitial may play between levels and before a retry, on the result
 // screen where the game already waits. Without a portal the action runs synchronously, exactly as before.
 let breakBusy = false;
@@ -4696,6 +4813,9 @@ function toggleFullscreen() {
     else document.exitFullscreen().catch(() => {});
   } catch (e) { /* not supported */ }
 }
+document.addEventListener('fullscreenchange', () => {
+  if (el('sFull')) el('sFull').setAttribute('aria-pressed', String(!!document.fullscreenElement));
+});
 function nextUnlockedIndex() {
   for (let i = 0; i < LEVELS.length; i++) if (!DONE[i]) return i;
   return 0;
@@ -4718,7 +4838,18 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyX') { toggleFx(); soundIcon(); }
   if (e.code === 'KeyL') toggleLang();
   if (e.code === 'KeyF') toggleFullscreen();
+  // v2.2 quick restart: R twice within 1.5 s while running (the first press only asks), once from the pause menu or a result card
+  if (e.code === 'KeyR' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && el('scSettings').hidden && !overlayOpen()) {
+    if (mode === 'pause') restartRun();
+    else if (mode === 'result' && !el('scResult').hidden) el('rRetry').click();
+    else if (mode === 'play' && L) {
+      const t = performance.now();
+      if (t - lastRestartKey < 1500) { lastRestartKey = -1e9; restartRun(); }
+      else { lastRestartKey = t; toast(tx('restartAsk'), 'info'); }
+    }
+  }
 });
+function restartRun() { AUDIO.click(); if (L && L.endless) startEndless(); else startLevel(LI, true); }
 addEventListener('keyup', e => { KEYS.delete(e.code); });
 addEventListener('blur', () => { KEYS.clear(); });
 
