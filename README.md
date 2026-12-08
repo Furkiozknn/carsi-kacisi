@@ -172,6 +172,10 @@ Upgraded by **Claude Haiku 5.5** with Claude Code from [prompts/carsi-kacisi-v2.
 
 </details>
 
+### v2.1.2 update (Dec 2026)
+
+**Fixes:** HUD distance/time label index fix, darbuka music loop fix, fullscreen `aria-pressed` sync, canvas keyboard accessibility.
+
 ### v2.1 update (Nov 2026)
 
 Visible as `v2.1 · Kasım 2026` on the main menu; full notes in [CHANGELOG.md](CHANGELOG.md) (Turkish). Gameplay, save keys and URLs are unchanged.

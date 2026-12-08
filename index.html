@@ -1625,7 +1625,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
 <script data-goatcounter="https://furkiozknn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<canvas id="c" aria-label="Çarşı Kaçışı"></canvas>
+<canvas id="c" aria-label="Çarşı Kaçışı" tabindex="0" role="application"></canvas>
 
 <header class="topbar" id="hud" hidden>
   <div class="hud-pod hud-left">
@@ -1774,7 +1774,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test,
     <div class="set-row"><span data-t="autoRun"></span><div class="seg"><button class="btn sm" id="sAutoOff" aria-pressed="false" data-t="off"></button><button class="btn sm" id="sAutoOn" aria-pressed="false" data-t="on"></button></div></div>
     <div class="set-row"><span data-t="language"></span><div class="seg"><button class="btn sm" id="sTR" aria-pressed="false">TR</button><button class="btn sm" id="sEN" aria-pressed="false">EN</button></div></div>
     <div class="set-row"><span data-t="quality"></span><div class="seg"><button class="btn sm" id="sLow" aria-pressed="false" data-t="low"></button><button class="btn sm" id="sHigh" aria-pressed="false" data-t="high"></button></div></div>
-    <div class="set-row"><span data-t="fullscreen"></span><div class="seg"><button class="btn sm" id="sFull" data-t="toggle"></button></div></div>
+    <div class="set-row"><span data-t="fullscreen"></span><div class="seg"><button class="btn sm" id="sFull" aria-pressed="false" data-t="toggle"></button></div></div>
     <div class="set-row"><span data-t="a11y"></span><div class="seg"><button class="btn sm" id="sA11y" data-t="a11yOpen"></button></div></div>
     <div class="col" style="margin-top:16px"><button class="btn pri" id="bSetClose" data-t="close"></button></div>
   </div>
@@ -1920,7 +1920,7 @@ const getEndlessBest = () => { const d = lsGet(KEY.endless, { best: 0 }); return
 const saveEndlessBest = dist => lsSet(KEY.endless, { best: dist });
 
 /* ---------- v2.1: version, achievements (own key; old saves load unchanged) ---------- */
-const VERSION = '2.1';
+const VERSION = '2.1.2';
 const ACH_IDS = ['first', 'three', 'sign', 'signs', 'chain', 'stalls', 'all', 'daily', 'endless'];
 const ACH = lsGet('arena.carsi.ach', { got: {}, stalls: 0 });
 if (!ACH.got || typeof ACH.got !== 'object') ACH.got = {};
@@ -1979,7 +1979,7 @@ const TX = {
     daily: 'Günün Meydan Okuması', dailyLine: 'Günlük seri: {s} gün · en iyi: {b}', dailyDone: 'Bugünkü çatı tamam', dailyLevel: 'Bugünün çatısı: {n}',
     a11y: 'Erişilebilirlik', a11yOpen: 'Aç', share: 'Paylaş', another: 'Başka oyun',
     ach: 'Başarımlar', news: 'Yenilikler', otherGames: 'Diğer oyunlar', achCount: '{n} / {t} başarım açıldı', achNew: 'Başarım: {a}',
-    verTag: 'v{v} · Kasım 2026', newsSub: 'Sürüm {v} · Kasım 2026',
+    verTag: 'v{v} · Aralık 2026', newsSub: 'Sürüm {v} · Aralık 2026',
     a_first: 'İlk yakalama', a_first_d: 'Bir bölümde kediyi yakala.',
     a_three: 'Üç yıldız', a_three_d: 'Bir bölümü üç yıldızla bitir.',
     a_sign: 'Defter başlangıcı', a_sign_d: 'İlk lonca işaretini bul.',
@@ -1993,6 +1993,7 @@ const TX = {
     n2: 'Ana menüde sürüm etiketi ve bu Yenilikler penceresi.',
     n3: 'Ana menüden diğer oyunlara geçiş bağlantısı.',
     n4: 'Sekme simgesi, tarayıcı rengi, Türkçe sayfa açıklaması ve paylaşım kartı düzeltildi; bulunamayan sayfalar için 404 sayfası eklendi.',
+    n5: 'v2.1.2 düzeltmeleri: Çarşı Turu HUD mesafe/süre etiketi, darbuka ritim döngüsü, tam ekran erişilebilirliği ve tuval klavye odağı.',
     awFirst: 'İlk kedi yakalandı', awAll: '10 çatının hepsi', awStars: '30 yıldızın hepsi', ghost: 'Hayalet',
     endless: 'Çarşı Turu', endlessTitle: 'Çarşı Turu (Sonsuz)', endlessSub: 'Sonsuz çatı koşusu sona erdi.', endlessOver: 'Tur Bitti!', dist: 'Mesafe', endlessBest: 'Çarşı Turu Rekoru', endlessUnlockedToast: 'Çarşı Turu modu açıldı!', endlessGate: '{d} m Geçildi!'
   },
@@ -2029,7 +2030,7 @@ const TX = {
     daily: 'Daily challenge', dailyLine: 'Daily streak: {s} · best: {b}', dailyDone: 'Today\'s roof is done', dailyLevel: 'Today\'s roof: {n}',
     a11y: 'Accessibility', a11yOpen: 'Open', share: 'Share', another: 'Another game',
     ach: 'Achievements', news: 'What\'s new', otherGames: 'More games', achCount: '{n} / {t} achievements unlocked', achNew: 'Achievement: {a}',
-    verTag: 'v{v} · Nov 2026', newsSub: 'Version {v} · November 2026',
+    verTag: 'v{v} · Dec 2026', newsSub: 'Version {v} · December 2026',
     a_first: 'First catch', a_first_d: 'Catch the cat in a level.',
     a_three: 'Three stars', a_three_d: 'Finish a level with three stars.',
     a_sign: 'Notebook begins', a_sign_d: 'Find the first guild sign.',
@@ -2043,6 +2044,7 @@ const TX = {
     n2: 'A version tag on the main menu and this What\'s new window.',
     n3: 'A link to the other games on the main menu.',
     n4: 'Tab icon, browser colour, page description and share card fixed; a 404 page added for missing pages.',
+    n5: 'v2.1.2 fixes: Bazaar Tour HUD distance/time label, darbuka rhythm loop, fullscreen accessibility, and canvas keyboard focus.',
     awFirst: 'First cat caught', awAll: 'All 10 roofs', awStars: 'All 30 stars', ghost: 'Ghost',
     endless: 'Endless Tour', endlessTitle: 'Bazaar Tour (Endless)', endlessSub: 'The endless rooftop run has ended.', endlessOver: 'Tour Ended!', dist: 'Distance', endlessBest: 'Endless Tour Record', endlessUnlockedToast: 'Endless Tour mode unlocked!', endlessGate: '{d} m Reached!'
   }
@@ -4033,7 +4035,7 @@ function applyHudLabels() {
   if (statSmalls[0]) statSmalls[0].textContent = tx('level') + ' ';
   const distSmall = document.querySelector('#hDistWrap small');
   if (distSmall) distSmall.textContent = tx('dist') + ' ';
-  if (statSmalls[1]) statSmalls[1].textContent = tx('time') + ' ';
+  if (statSmalls[2]) statSmalls[2].textContent = tx('time') + ' ';
   el('bPause').innerHTML = ICON.pause; el('bPause').setAttribute('aria-label', tx('hudPause'));
   el('bSound').innerHTML = (S.muteM && S.muteX) ? ICON.mute : ICON.sound; el('bSound').setAttribute('aria-label', tx('hudSound'));
   el('bLang').textContent = S.lang === 'tr' ? 'EN' : 'TR'; el('bLang').setAttribute('aria-label', tx('language'));
@@ -4098,7 +4100,7 @@ const AUDIO = (() => {
     // darbuka: doum on 0 and 8, tek on 4 and 6, light pattern
     const dr = [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0][st];
     if (dr) { tone(120, 55, 0.22, 0.5, 'sine', t - ctx.currentTime, musG); }
-    if ([4, 6, 11, 14][st % 16] !== undefined && [4, 6, 11, 14].includes(st % 16)) noise(3400, 1.2, 0.05, 0.12, 'bandpass', t - ctx.currentTime, musG);
+    if ([4, 6, 11, 14].includes(st % 16)) noise(3400, 1.2, 0.05, 0.12, 'bandpass', t - ctx.currentTime, musG);
     if (st % 2 === 0) { const m = MEL[(st / 2) % MEL.length]; if (m >= 0) tone(HIJAZ[m], HIJAZ[m], 0.26, 0.09, 'triangle', t - ctx.currentTime, musG); }
   }
   function tick() {
@@ -4542,7 +4544,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 function renderNews() {
   el('newsVer').textContent = tx('newsSub', { v: VERSION });
   const ul = el('newsList'); ul.textContent = '';
-  ['n1', 'n2', 'n3', 'n4'].forEach(k => addLi(ul, esc(tx(k))));
+  ['n5', 'n1', 'n2', 'n3', 'n4'].forEach(k => addLi(ul, esc(tx(k))));
 }
 function renderAch() {
   const got = ACH_IDS.filter(id => ACH.got[id]).length;
@@ -4576,6 +4578,7 @@ function syncSettings() {
   el('sHigh').setAttribute('aria-pressed', String(S.quality === 'high'));
   if (el('sAutoOff')) el('sAutoOff').setAttribute('aria-pressed', String(!S.autoRun));
   if (el('sAutoOn')) el('sAutoOn').setAttribute('aria-pressed', String(!!S.autoRun));
+  if (el('sFull')) el('sFull').setAttribute('aria-pressed', String(!!document.fullscreenElement));
 }
 function applyAutoRun() {
   const touchEl = el('touch');
@@ -4696,6 +4699,9 @@ function toggleFullscreen() {
     else document.exitFullscreen().catch(() => {});
   } catch (e) { /* not supported */ }
 }
+document.addEventListener('fullscreenchange', () => {
+  if (el('sFull')) el('sFull').setAttribute('aria-pressed', String(!!document.fullscreenElement));
+});
 function nextUnlockedIndex() {
   for (let i = 0; i < LEVELS.length; i++) if (!DONE[i]) return i;
   return 0;

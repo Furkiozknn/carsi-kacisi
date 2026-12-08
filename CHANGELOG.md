@@ -1,5 +1,13 @@
 # Sürüm notları
 
+## v2.1.2 · Aralık 2026
+
+**Düzeltmeler**
+- HUD 'Süre' etiketi `statSmalls[1]` üzerinden 'Mesafe' öğesinin üzerine yazılıyordu; `statSmalls[2]` olarak düzeltildi.
+- Müzik motorunda `[4,6,11,14][st%16] !== undefined` hatalı koşulu yüzünden hiç çalmayan darbuka tek vuruşu `includes` kontrolüyle düzeltildi.
+- Tam ekran butonu `aria-pressed` durumu `syncSettings` ve `fullscreenchange` olayında güncelleniyor.
+- Klavye odaklanması için canvas'a `tabindex="0" role="application"` eklendi.
+
 ## v2.1 · Kasım 2026
 
 Oynanış, kayıt anahtarları ve oyunun adresi değişmedi; eski kayıtlarla açılır.
