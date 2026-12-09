@@ -172,6 +172,13 @@ Upgraded by **Claude Haiku 5.5** with Claude Code from [prompts/carsi-kacisi-v2.
 
 </details>
 
+### v2.3.0 update (Dec 2026)
+
+Scoring, balance, level generation and save keys are unchanged (no new key).
+
+- **Landing ring:** while airborne a thin ring shows on the roof below you and closes in as you near it. It works on Low quality (no shadows) too, stays a fixed size with *Reduce motion* and turns yellow with *High contrast*.
+- **"Next goal" line on the level result:** when a star is missing it says what it needs (lokum left, seconds over target, finish without falling) and, for the time star, the gate where most time was lost.
+
 ### v2.2.0 update (Dec 2026)
 
 Gameplay, scoring, level generation and existing save keys are unchanged; the additions are feedback and convenience.

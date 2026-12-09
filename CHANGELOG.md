@@ -1,5 +1,14 @@
 # Sürüm notları
 
+## v2.3.0 · Aralık 2026
+
+Oyunun dengesi, puanlaması, bölüm üretimi ve kayıt anahtarları değişmedi; yeni kayıt anahtarı yok.
+
+**Yenilikler**
+- **İniş halkası:** havadayken (zıplama, düşme) altındaki çatı yüzeyinde ince bir halka belirir ve yaklaştıkça küçülür. Gölge ayarından bağımsızdır, yani `Düşük` kalitede de görünür. "Hareketi azalt" açıkken boyutu sabit kalır, "Yüksek karşıtlık" açıkken sarıdır. Yalnızca görseldir; fiziğe dokunmaz.
+- **"Sıradaki hedef" satırı:** bölüm sonuç kartında eksik yıldız varsa tek satır söyler: kaç lokum ya da kaç saniye kaldığı, düşmeden bitirme; süre yıldızı eksikse en çok zaman kaybedilen kapı ("Kapı 3: 1,2 sn geride"). Üç yıldızda satır çıkmaz.
+- Tüm yeni metinler Türkçe ve İngilizce.
+
 ## v2.2.0 · Aralık 2026
 
 Oyunun dengesi, puanlaması, bölüm üretimi ve mevcut kayıt anahtarları değişmedi; eklemeler geri bildirim ve kolaylık içindir.
