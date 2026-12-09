@@ -219,7 +219,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   border:2px solid var(--line);border-radius:10px;font-size:14px;font-weight:700;color:var(--ink2);box-shadow:0 2px 0 var(--line)}
 .stats-list li b{color:var(--ink);font-family:var(--font-display);font-size:15px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .stats-list li.gates{font-size:13px;background:var(--teal-light);border-color:var(--teal)}
-.stats-list li.gates b{font-family:var(--font-body);font-weight:800;font-size:13px;color:var(--teal)}
+.stats-list li.gates b{font-family:var(--font-body);font-weight:800;font-size:13px;color:var(--teal);text-align:right;margin-left:10px}
 .newrec{display:inline-block;color:#FFF;background:var(--spice);border:2.5px solid var(--line);border-radius:999px;
   padding:6px 16px;font-family:var(--font-display);font-weight:900;font-size:13px;letter-spacing:.05em;text-transform:uppercase;
   margin-bottom:10px;transform:rotate(-3deg);box-shadow:0 4px 0 var(--line);animation:pulseRec 1.8s infinite ease-in-out}
@@ -1935,7 +1935,7 @@ const getEndlessBest = () => { const d = lsGet(KEY.endless, { best: 0 }); return
 const saveEndlessBest = dist => lsSet(KEY.endless, { best: dist });
 
 /* ---------- v2.1: version, achievements (own key; old saves load unchanged) ---------- */
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 const ACH_IDS = ['first', 'three', 'sign', 'signs', 'chain', 'stalls', 'all', 'daily', 'endless'];
 const ACH = lsGet('arena.carsi.ach', { got: {}, stalls: 0 });
 if (!ACH.got || typeof ACH.got !== 'object') ACH.got = {};
@@ -2014,6 +2014,7 @@ const TX = {
     n3: 'Ana menüden diğer oyunlara geçiş bağlantısı.',
     n4: 'Sekme simgesi, tarayıcı rengi, Türkçe sayfa açıklaması ve paylaşım kartı düzeltildi; bulunamayan sayfalar için 404 sayfası eklendi.',
     n5: 'v2.1.2 düzeltmeleri: Çarşı Turu HUD mesafe/süre etiketi, darbuka ritim döngüsü, tam ekran erişilebilirliği ve tuval klavye odağı.',
+    n7: 'v2.3: havadayken yere inecek yeri gösteren iniş halkası ve bölüm sonunda "Sıradaki hedef" satırı (eksik yıldız ve en çok zaman kaybedilen kapı).',
     n6: 'v2.2: R ile hızlı yeniden başlat, "Kıl payı!" geri bildirimi, Çarşı Turu rekor çizgisi ve Başarımlar penceresinden açılan İstatistikler.',
     stats: 'İstatistikler', restartAsk: 'Baştan başlamak için R\'ye bir kez daha bas', nearEdge: 'Kıl payı!', nearEdgeN: 'Kıl payı! ×{n}',
     recClose: 'Rekora {d} m kaldı!', recPassed: 'Yeni rekor! {d} m',
@@ -2021,6 +2022,7 @@ const TX = {
     stLokum: 'Toplanan lokum', stFalls: 'Sokağa düşme', stStalls: 'Devrilen tezgâh', stNear: 'Kıl payı', stBestCombo: 'En iyi tezgâh zinciri',
     stBestNear: 'Tek koşuda en çok kıl payı', stTourBest: 'Çarşı Turu rekoru', stStars: 'Toplam yıldız', statsNone: 'Henüz oyun yok: ilk koşuya çık!',
     near: 'Kıl payı', fmtHM: '{h} sa {m} dk', fmtMS: '{m} dk {s} sn',
+    goalLabel: 'Sıradaki hedef', goalTime: 'Süre yıldızına {s} sn var', goalLok: 'Yıldız için {n} lokum daha', goalFall: 'Düşmeden bitir: yıldız gelir', goalGate: 'Kapı {g}: {s} sn geride',
     awFirst: 'İlk kedi yakalandı', awAll: '10 çatının hepsi', awStars: '30 yıldızın hepsi', ghost: 'Hayalet',
     endless: 'Çarşı Turu', endlessTitle: 'Çarşı Turu (Sonsuz)', endlessSub: 'Sonsuz çatı koşusu sona erdi.', endlessOver: 'Tur Bitti!', dist: 'Mesafe', endlessBest: 'Çarşı Turu Rekoru', endlessUnlockedToast: 'Çarşı Turu modu açıldı!', endlessGate: '{d} m Geçildi!'
   },
@@ -2072,6 +2074,7 @@ const TX = {
     n3: 'A link to the other games on the main menu.',
     n4: 'Tab icon, browser colour, page description and share card fixed; a 404 page added for missing pages.',
     n5: 'v2.1.2 fixes: Bazaar Tour HUD distance/time label, darbuka rhythm loop, fullscreen accessibility, and canvas keyboard focus.',
+    n7: 'v2.3: a landing ring that shows where you will touch down while airborne, and a "Next goal" line on the level result (the missing star and the gate where most time was lost).',
     n6: 'v2.2: quick restart with R, "Close call!" feedback, a record line in the Bazaar Tour and Stats, opened from the Achievements window.',
     stats: 'Stats', restartAsk: 'Press R once more to start over', nearEdge: 'Close call!', nearEdgeN: 'Close call! ×{n}',
     recClose: '{d} m to your record!', recPassed: 'New record! {d} m',
@@ -2079,6 +2082,7 @@ const TX = {
     stLokum: 'Lokum collected', stFalls: 'Falls to the street', stStalls: 'Stalls toppled', stNear: 'Close calls', stBestCombo: 'Best stall chain',
     stBestNear: 'Most close calls in one run', stTourBest: 'Bazaar Tour record', stStars: 'Total stars', statsNone: 'No runs yet: take your first run!',
     near: 'Close calls', fmtHM: '{h} h {m} min', fmtMS: '{m} min {s} s',
+    goalLabel: 'Next goal', goalTime: '{s} s to the time star', goalLok: '{n} more lokum for the star', goalFall: 'Finish without falling for the star', goalGate: 'Gate {g}: {s} s behind',
     awFirst: 'First cat caught', awAll: 'All 10 roofs', awStars: 'All 30 stars', ghost: 'Ghost',
     endless: 'Endless Tour', endlessTitle: 'Bazaar Tour (Endless)', endlessSub: 'The endless rooftop run has ended.', endlessOver: 'Tour Ended!', dist: 'Distance', endlessBest: 'Endless Tour Record', endlessUnlockedToast: 'Endless Tour mode unlocked!', endlessGate: '{d} m Reached!'
   }
@@ -2877,6 +2881,53 @@ ring.scale.set(0.8, 0.8, 0.8);
 let lokMesh = null, cur = { geo: [], meshes: [] };
 const birds = [];
 world.add(player.g, ghost.g, cat.g, ring);
+
+// v2.3: landing marker. One flat ring under the runner while she is in the air, independent of the shadow
+// setting (Low quality turns shadows off). Purely visual: it only reads the surface list, never writes to it.
+const landMark = new THREE.Mesh(
+  new THREE.RingGeometry(0.42, 0.56, 28).rotateX(-Math.PI / 2),
+  new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, depthWrite: false, fog: false })
+);
+landMark.visible = false;
+landMark.renderOrder = 2;
+world.add(landMark);
+// height of the surface straight below (x, z) and not above y; -Infinity when there is none.
+// Same lookup as groundAt but without touching gH / gS, which the physics step reads.
+function surfaceBelow(x, y, z) {
+  let best = -Infinity;
+  for (const s of SURF) {
+    if (!s.on) continue;
+    let h;
+    if (s.t === 'box') {
+      if (!(x >= s.x0 && x <= s.x1 && z >= s.z0 && z <= s.z1)) continue;
+      h = s.top;
+    } else {
+      const dx = x - s.cx, dz = z - s.cz, d2 = dx * dx + dz * dz, R2 = s.R * s.R;
+      if (d2 >= R2) continue;
+      h = s.base + s.H * Math.sqrt(1 - d2 / R2);
+    }
+    if (h <= y + 0.3 && h > best) best = h;
+  }
+  return best;
+}
+function updateLandMark() {
+  let on = false;
+  if (mode === 'play' && !P.grounded && !P.rope && P.dead <= 0) {
+    const h = surfaceBelow(P.x, P.y, P.z);
+    const gap = P.y - h;
+    if (h > -Infinity && gap > 0.5) {
+      on = true;
+      // the ring closes in as she nears the roof (0.55 .. 1.5); Reduce motion keeps it a fixed size
+      const k = calm() ? 1 : 0.55 + 0.95 * Math.min(1, gap / 7);
+      landMark.position.set(P.x, h + 0.06, P.z);
+      landMark.scale.set(k, 1, k);
+      const hc = !!(window.Arena && Arena.settings && Arena.settings.highContrast);
+      landMark.material.color.setHex(hc ? 0xffd400 : 0xffffff);
+      landMark.material.opacity = hc ? 0.95 : 0.75;
+    }
+  }
+  if (landMark.visible !== on) landMark.visible = on;
+}
 
 /* ---------- far backdrop: street, Golden Horn, skyline and minarets (built once) ---------- */
 // The roofscape beside the path, at roof height: a flat roof plane, square blocks, a stone drum under each
@@ -3857,6 +3908,7 @@ function frameVisuals(dt, now) {
   const run = Math.min(1, sp / RUN);
   if (P.grounded) P.anim += dt * (5 + run * 9);
   player.g.position.set(P.x, P.y, P.z);
+  updateLandMark();
   player.g.visible = P.dead <= 0 || Math.floor(now / 80) % 2 === 0;
   if (sp > 0.6) {
     const a = Math.atan2(-P.vx, -P.vz);
@@ -4273,6 +4325,32 @@ function renderTitleBest() {
   } else el('bDaily').hidden = true;
 }
 
+// v2.3: one line on the result card that says what the missing star needs (nothing when all three are won).
+// Display only: reads the finished run's numbers, changes no score, star rule or save.
+function goalRow(stars, r) {
+  if (stars.every(Boolean)) return '';
+  const needLok = Math.max(0, Math.ceil(r.lokTotal * 0.8) - r.lok);
+  const over = r.time - r.par;
+  const hints = [];
+  const hLok = tx('goalLok', { n: needLok }), hTime = tx('goalTime', { s: over.toFixed(1) });
+  if (!stars[1] && needLok <= 3) hints.push(hLok);
+  if (!stars[0]) hints.push(hTime);
+  if (!stars[1] && needLok > 3) hints.push(hLok);
+  if (!stars[2]) hints.push(tx('goalFall'));
+  let text = hints[0];
+  if (!stars[0] && hints[0] === hTime) {
+    // the gate where the most time was lost: the biggest rise of the running delta between two passed gates
+    let prev = 0, worst = 0, wi = -1;
+    (r.gates || []).forEach((d, i) => {
+      if (d == null) return;
+      if (d - prev > worst) { worst = d - prev; wi = i; }
+      prev = d;
+    });
+    if (wi >= 0 && worst >= 0.5) text += ' · ' + tx('goalGate', { g: wi + 1, s: worst.toFixed(1) });
+  }
+  return '<li class="gates"><span>' + tx('goalLabel') + '</span><b>' + esc(text) + '</b></li>';
+}
+
 function showResult(stars, r) {
   el('rTitle').textContent = tx('caught');
   el('rSub').textContent = tx('caughtSub');
@@ -4287,7 +4365,8 @@ function showResult(stars, r) {
   const gates = (r.gates || []).map((d, i) => (d == null ? null : i + 1 + ' ' + (d >= 0 ? '+' : '-') + Math.abs(d).toFixed(1)))
     .filter(Boolean);
   el('rStats').innerHTML = rows.map(([a, b]) => '<li><span>' + a + '</span><b>' + b + '</b></li>').join('') +
-    (gates.length ? '<li class="gates"><span>' + tx('gate') + ' (s)</span><b>' + gates.join(' · ') + '</b></li>' : '');
+    (gates.length ? '<li class="gates"><span>' + tx('gate') + ' (s)</span><b>' + gates.join(' · ') + '</b></li>' : '') +
+    goalRow(stars, r);
   el('rMascot').hidden = FLAG.noassets;
   if (!FLAG.noassets) el('rMascot').src = 'assets/3d/yakalandi.webp';   // caught: the ring is back in her hand
   el('rRecord').hidden = !r.record;
@@ -4628,7 +4707,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 function renderNews() {
   el('newsVer').textContent = tx('newsSub', { v: VERSION });
   const ul = el('newsList'); ul.textContent = '';
-  ['n6', 'n5', 'n1', 'n2', 'n3', 'n4'].forEach(k => addLi(ul, esc(tx(k))));
+  ['n7', 'n6', 'n5', 'n1', 'n2', 'n3', 'n4'].forEach(k => addLi(ul, esc(tx(k))));
 }
 // v2.2: lifetime numbers from the in-memory STATS (saved under arena.carsi.stats) and from the older saves
 function fmtLong(sec) { const m = Math.floor(sec / 60); return m >= 60 ? tx('fmtHM', { h: Math.floor(m / 60), m: m % 60 }) : tx('fmtMS', { m, s: Math.floor(sec % 60) }); }
